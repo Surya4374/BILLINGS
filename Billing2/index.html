@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Work Details — Dashboard</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="dashboard">
+
+<div class="container">
+
+<aside class="sidebar">
+<div class="logo">
+<h2>Work Details</h2>
+<p>Painter Artist</p>
+</div>
+<ul class="sidebar-nav"></ul>
+</aside>
+
+<main class="main">
+
+<!-- Dashboard Section -->
+<section id="dashboardSection" class="page-section active">
+
+<div class="topbar">
+<div class="topbar-left">
+<h1>Dashboard</h1>
+<p class="topbar-subtitle">Welcome to DHANNALAL KUMAWAT Work Details System</p>
+</div>
+<div class="actions">
+<a href="#create" data-section="create" class="btn btn-primary">+ New Work Details</a>
+</div>
+</div>
+
+<div class="stats-grid">
+<div class="stat-card">
+<div class="stat-icon red">&#128196;</div>
+<div class="stat-info"><h3>Total Documents</h3><div class="stat-value" id="dashTotalDocuments">0</div></div>
+</div>
+<div class="stat-card">
+<div class="stat-icon green">&#8377;</div>
+<div class="stat-info"><h3>Total Contract Value</h3><div class="stat-value" id="dashTotalAmount">₹ 0.00</div></div>
+</div>
+<div class="stat-card">
+<div class="stat-icon blue">&#128200;</div>
+<div class="stat-info"><h3>Monthly Value</h3><div class="stat-value" id="dashMonthlyAmount">₹ 0.00</div></div>
+</div>
+<div class="stat-card">
+<div class="stat-icon orange">&#128197;</div>
+<div class="stat-info"><h3>This Month</h3><div class="stat-value" id="dashMonthlyDocs">0</div></div>
+</div>
+</div>
+
+<div class="widget-grid">
+<div class="widget-card">
+<h3>Recent Documents <a href="saved-documents.html" class="text-muted" style="font-size:13px">View All</a></h3>
+<div id="recentDocuments"></div>
+</div>
+</div>
+
+</section>
+
+<!-- Create Work Details Section -->
+<section id="createSection" class="page-section">
+
+<div class="topbar">
+<div class="topbar-left">
+<h1>New Work Details</h1>
+<span class="draft-badge hidden" id="draftBadge">Draft Saved</span>
+</div>
+<div class="actions">
+<button type="button" class="btn btn-secondary" id="clearDraft">Clear Draft</button>
+<button type="button" class="btn btn-success" id="saveDocument">Save Document</button>
+<button type="button" class="btn btn-info" id="downloadPdf">Download PDF</button>
+<button type="button" class="btn btn-secondary" id="printDocument">Print</button>
+</div>
+</div>
+
+<div class="form-card">
+
+<h2>Document Details</h2>
+
+<div class="grid-2">
+<div class="form-group">
+<label for="documentNo">Document Number</label>
+<input type="text" id="documentNo" readonly>
+</div>
+<div class="form-group">
+<label for="documentDate">Date</label>
+<input type="date" id="documentDate">
+</div>
+</div>
+
+<h3>Party Details</h3>
+
+<div class="grid-2">
+<div class="form-group">
+<label for="partyName">Party Name</label>
+<input type="text" id="partyName" placeholder="Enter party name">
+</div>
+<div class="form-group">
+<label for="partyMobile">Party Mobile</label>
+<input type="tel" id="partyMobile" placeholder="10-digit mobile">
+</div>
+</div>
+
+<div class="form-group">
+<label for="partyAddress">Party Address</label>
+<textarea id="partyAddress" placeholder="Party address"></textarea>
+</div>
+
+<h3>Temple Details</h3>
+
+<div class="grid-2">
+<div class="form-group">
+<label for="templeName">Temple Name</label>
+<input type="text" id="templeName" placeholder="Enter temple name">
+</div>
+<div class="form-group">
+<label for="templeAddress">Temple Address</label>
+<input type="text" id="templeAddress" placeholder="Enter temple address">
+</div>
+</div>
+
+<h3>Work Details</h3>
+
+<div id="workPointsContainer">
+<div class="work-point-item">
+<div class="form-group">
+<input type="text" class="work-point-input" placeholder="Enter work point (e.g., Garbhgrah Painting)">
+<button type="button" class="btn btn-danger btn-sm remove-work-point" style="margin-top:8px">Remove</button>
+</div>
+</div>
+</div>
+
+<button type="button" class="addBtn" id="addWorkPoint">+ Add Work Point</button>
+
+<h3>Amount Details</h3>
+
+<div class="grid-3">
+<div class="form-group">
+<label for="totalAmount">Total Contract Amount (₹)</label>
+<input type="number" id="totalAmount" min="0" step="any" placeholder="0.00">
+</div>
+<div class="form-group">
+<label for="advanceAmount">Advance Received (₹)</label>
+<input type="number" id="advanceAmount" min="0" step="any" placeholder="0.00">
+</div>
+<div class="form-group">
+<label for="remainingAmount">Remaining Amount (₹)</label>
+<input type="number" id="remainingAmount" readonly placeholder="0.00">
+</div>
+</div>
+
+<h3>Additional Notes</h3>
+
+<div class="form-group">
+<label for="notes">Notes</label>
+<textarea id="notes" rows="4" placeholder="Enter any additional notes..."></textarea>
+</div>
+
+</div>
+
+<h3 class="invoice-section-title">Live Document Preview</h3>
+
+<div class="invoice-preview-wrapper">
+<div id="documentPreview"></div>
+</div>
+
+</section>
+
+</main>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/pdf.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

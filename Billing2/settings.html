@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Settings — Work Details</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="settings">
+
+<div class="container">
+
+<aside class="sidebar">
+<div class="logo"><h2>Work Details</h2><p>Painter Artist</p></div>
+<ul class="sidebar-nav"></ul>
+</aside>
+
+<main class="main">
+
+<div class="topbar">
+<div class="topbar-left">
+<h1>Settings</h1>
+<p class="topbar-subtitle">Business details and document preferences</p>
+</div>
+<div class="actions">
+<button type="button" class="btn btn-success" id="saveSettings">Save Settings</button>
+</div>
+</div>
+
+<div class="form-card">
+<h2>Business Information</h2>
+
+<div class="grid-2">
+<div class="form-group">
+<label for="businessName">Business Name</label>
+<input type="text" id="businessName">
+</div>
+<div class="form-group">
+<label for="ownerName">Owner Name</label>
+<input type="text" id="ownerName">
+</div>
+<div class="form-group">
+<label for="profession">Profession</label>
+<input type="text" id="profession">
+</div>
+<div class="form-group">
+<label for="pan">PAN Number</label>
+<input type="text" id="pan">
+</div>
+<div class="form-group">
+<label for="mobile">Mobile Number</label>
+<input type="tel" id="mobile">
+</div>
+</div>
+
+<div class="form-group">
+<label for="address">Business Address</label>
+<textarea id="address"></textarea>
+</div>
+</div>
+
+<div class="form-card">
+<h2>Document Branding</h2>
+
+<div class="grid-2">
+    <div class="form-group">
+        <label>Signature Upload</label>
+        <div class="file-upload" id="signatureUpload">
+            <input type="file" id="signatureInput" accept="image/*">
+            <p>Click to upload signature</p>
+
+            <!-- Default Signature -->
+            <img
+                class="file-upload-preview"
+                id="signaturePreview"
+                src="sign.png"
+                alt="Signature preview">
+        </div>
+    </div>
+</div>
+<div class="form-group">
+<label>Letterhead Upload</label>
+<div class="file-upload" id="letterheadUpload">
+<input type="file" id="letterheadInput" accept="image/*">
+<p>Click to upload letterhead image</p>
+<img class="file-upload-preview hidden" id="letterheadPreview" alt="Letterhead preview">
+</div>
+</div>
+</div>
+
+<div class="toggle-group">
+<div class="toggle-item">
+<label for="letterheadEnabled">Use Letterhead on Documents</label>
+<label class="switch"><input type="checkbox" id="letterheadEnabled"><span class="slider"></span></label>
+</div>
+</div>
+</div>
+
+<div class="form-card">
+<h2>Backup & Restore</h2>
+<p class="text-muted">Export all your data as JSON or restore from a previous backup.</p>
+<div class="backup-actions">
+<button type="button" class="btn btn-info" id="exportData">Export JSON Backup</button>
+<button type="button" class="btn btn-warning" id="importDataBtn">Import JSON Backup</button>
+<input type="file" id="importFile" accept=".json" class="hidden">
+</div>
+</div>
+
+</main>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saved Documents — Work Details</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="saved-documents">
+
+<div class="container">
+
+<aside class="sidebar">
+<div class="logo">
+<h2>Work Details</h2>
+<p>Painter Artist</p>
+</div>
+<ul class="sidebar-nav"></ul>
+</aside>
+
+<main class="main">
+
+<div class="topbar">
+<div class="topbar-left">
+<h1>Saved Documents</h1>
+<p class="topbar-subtitle">View and manage all work details documents</p>
+</div>
+<div class="actions">
+<a href="index.html#create" class="btn btn-primary">+ New Work Details</a>
+</div>
+</div>
+
+<div class="form-card">
+<div class="search-bar">
+<input type="text" id="searchInput" placeholder="Search by document number, party name, or temple name...">
+</div>
+
+<div class="table-wrap">
+<table id="documentsTable">
+<thead>
+<tr>
+<th>Document No</th>
+<th>Date</th>
+<th>Party Name</th>
+<th>Temple Name</th>
+<th>Total Amount</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="documentsBody"></tbody>
+</table>
+</div>
+
+<div id="emptyState" class="empty-state hidden">
+<div class="empty-icon">&#128196;</div>
+<h3>No documents found</h3>
+<p>Create your first work details document to get started</p>
+<a href="index.html#create" class="btn btn-primary">Create Document</a>
+</div>
+</div>
+
+</main>
+</div>
+
+<!-- View Document Modal -->
+<div id="viewModal" class="modal">
+<div class="modal-backdrop"></div>
+<div class="modal-content modal-xl">
+<div class="topbar">
+<div class="topbar-left">
+<h1>Document Preview</h1>
+</div>
+<div class="actions">
+<button type="button" class="btn btn-secondary" id="closeViewModal">Close</button>
+<button type="button" class="btn btn-info" id="downloadViewPdf">Download PDF</button>
+</div>
+</div>
+<div class="modal-invoice-body" id="viewModalBody"></div>
+</div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/pdf.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="js/saved-documents.js"></script>
+</body>
+</html>
